@@ -22,12 +22,19 @@ spring:
             - id: event-service
               uri: lb://event-service
               predicates:
-                - Path=/api/v1/events/**   # <-- CORRIGe: ajout de /v1/ 
+                - Path=/api/v1/events/**
 
             - id: booking-service
               uri: lb://booking-service
               predicates:
                 - Path=/api/bookings/**
+
+            - id: ticket-service
+              uri: lb://ticket-service
+              predicates:
+                - Path=/api/v1/tickets/**
+              filters:
+                - AddResponseHeader=X-Served-By, api-gateway
 
 management:
   endpoint:
