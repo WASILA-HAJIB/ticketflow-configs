@@ -28,7 +28,7 @@ spring:
       value-deserializer: org.springframework.kafka.support.serializer.JsonDeserializer
       properties:
         spring.json.trusted.packages: "com.ticketflow.*"
-        spring.json.value.default.type: "com.ticketflow.notification.dto.DomainEventPayload"
+        spring.json.value.default.type: "com.ticketflow.notificationservice.dto.DomainEventPayload"
     producer:
       key-serializer: org.apache.kafka.common.serialization.StringSerializer
       value-serializer: org.springframework.kafka.support.serializer.JsonSerializer
