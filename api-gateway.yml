@@ -22,12 +22,16 @@ spring:
             - id: event-service
               uri: lb://event-service
               predicates:
-                - Path=/api/v1/events/**
+                - Path=/api/v1/events/**,/api/v1/organizer/**
+              filters:
+                - AddResponseHeader=X-Served-By, api-gateway
 
             - id: booking-service
               uri: lb://booking-service
               predicates:
                 - Path=/api/bookings/**
+              filters:
+                - AddResponseHeader=X-Served-By, api-gateway
 
             - id: ticket-service
               uri: lb://ticket-service
