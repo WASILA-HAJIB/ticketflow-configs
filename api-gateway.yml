@@ -1,11 +1,16 @@
 server:
   port: 8089
+  max-http-header-size: 64KB
 
 spring:
   application:
     name: api-gateway
+  codec:
+    max-in-memory-size: 10MB
   cloud:
     gateway:
+      httpclient:
+        max-header-size: 64KB
       server:
         webflux:
           discovery:
