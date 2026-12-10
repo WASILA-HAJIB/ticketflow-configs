@@ -2,21 +2,34 @@ server:
   port: 8082
 
 spring:
+  application:
+    name: event-service
   datasource:
-    url: jdbc:postgresql://localhost:5432/ticketflow_event_db
-    username: postgres  
-    password: mama
+    url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://localhost:5432/ticketflow_event_db}
+    username: ${SPRING_DATASOURCE_USERNAME:postgres}
+    password: ${SPRING_DATASOURCE_PASSWORD:mama}
     driver-class-name: org.postgresql.Driver
   jpa:
     hibernate:
-      ddl-auto: update   
+      ddl-auto: update
     show-sql: true
+    open-in-view: false
     properties:
       hibernate:
         dialect: org.hibernate.dialect.PostgreSQLDialect
+        default_batch_fetch_size: 20
+        format_sql: true
 
 management:
   endpoints:
     web:
       exposure:
-        include: health,info,refresh
+        include: health,info,refresh,metrics
+  endpoint:
+    health:
+      show-details: when-authorized
+
+logging:
+  level:
+    org.springframework.web: DEBUG
+    org.hibernate.orm.jdbc.bind: TRACE
