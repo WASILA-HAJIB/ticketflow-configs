@@ -8,6 +8,12 @@ management:
         include: health,info,refresh,mappings
 
 spring:
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          issuer-uri: http://localhost:8180/realms/ticketflow
+
   cloud:
     openfeign:
       client:
@@ -46,6 +52,11 @@ resilience4j:
         ignoreExceptions:
           - feign.FeignException$NotFound
           - feign.FeignException$BadRequest
+
+ticketflow:
+  booking:
+    max-tickets-per-order: 10
+    hold-minutes: 15
 
 app:
   kafka:
