@@ -64,6 +64,14 @@ spring:
               filters:
                 - AddResponseHeader=X-Served-By, api-gateway
                 - DedupeResponseHeader=Access-Control-Allow-Origin, RETAIN_FIRST
+            
+            - id: payment-service
+              uri: lb://payment-service
+              predicates:
+                - Path=/api/v1/payments/**
+              filters:
+                - AddResponseHeader=X-Served-By, api-gateway
+                - DedupeResponseHeader=Access-Control-Allow-Origin, RETAIN_FIRST 
 
 management:
   endpoint:
