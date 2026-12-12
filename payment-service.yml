@@ -8,6 +8,8 @@ management:
         include: health,info,refresh
 
 spring:
+  application:
+    name: payment-service
   datasource:
     url: jdbc:postgresql://localhost:5432/ticketflow_payment_db
     username: postgres
@@ -19,6 +21,11 @@ spring:
     properties:
       hibernate:
         dialect: org.hibernate.dialect.PostgreSQLDialect
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          issuer-uri: http://localhost:8180/realms/ticketflow
   kafka:
     bootstrap-servers: localhost:9092
     producer:
