@@ -64,3 +64,10 @@ app:
       booking-confirmed: booking.confirmed
       ticket-issued: ticket.issued
       payment-succeeded: payment-succeeded
+
+logging:
+  level:
+    org.apache.kafka.clients.consumer: INFO
+    org.springframework.kafka: INFO
+    com.ticketflow.bookingservice.messaging: DEBUG
+    com.ticketflow.bookingservice.services: DEBUG
