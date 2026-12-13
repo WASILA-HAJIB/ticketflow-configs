@@ -38,7 +38,7 @@ spring:
       value-deserializer: org.springframework.kafka.support.serializer.JsonDeserializer
       properties:
         spring.json.trusted.packages: "*"
-        spring.json.value.default.type: com.ticketflow.bookingservice.messaging.TicketIssuedEvent
+        spring.json.use.type.headers: false
 
 resilience4j:
   circuitbreaker:
@@ -63,3 +63,4 @@ app:
     topics:
       booking-confirmed: booking.confirmed
       ticket-issued: ticket.issued
+      payment-succeeded: payment-succeeded
