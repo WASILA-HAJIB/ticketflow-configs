@@ -1,3 +1,4 @@
+
 server:
   port: 8089
   max-http-header-size: 64KB
@@ -5,23 +6,47 @@ server:
 spring:
   application:
     name: api-gateway
+
   codec:
     max-in-memory-size: 10MB
+
   cloud:
     gateway:
       httpclient:
         max-header-size: 64KB
+
       server:
         webflux:
           discovery:
             locator:
               enabled: false
+
           globalcors:
             add-to-simple-url-handler-mapping: true
             cors-configurations:
               '[/**]':
-                allowedOrigins:
+                allowedOriginPatterns:
                   - "http://localhost:4200"
+                  - "http://127.0.0.1:4200"
+                  - "http://192.168.*.*:4200"
+                  - "http://10.*.*.*:4200"
+                  - "http://172.16.*.*:4200"
+                  - "http://172.17.*.*:4200"
+                  - "http://172.18.*.*:4200"
+                  - "http://172.19.*.*:4200"
+                  - "http://172.20.*.*:4200"
+                  - "http://172.21.*.*:4200"
+                  - "http://172.22.*.*:4200"
+                  - "http://172.23.*.*:4200"
+                  - "http://172.24.*.*:4200"
+                  - "http://172.25.*.*:4200"
+                  - "http://172.26.*.*:4200"
+                  - "http://172.27.*.*:4200"
+                  - "http://172.28.*.*:4200"
+                  - "http://172.29.*.*:4200"
+                  - "http://172.30.*.*:4200"
+                  - "http://172.31.*.*:4200"
+
                 allowedMethods:
                   - GET
                   - POST
@@ -29,9 +54,12 @@ spring:
                   - DELETE
                   - PATCH
                   - OPTIONS
+
                 allowedHeaders:
                   - "*"
+
                 allowCredentials: true
+
           routes:
             - id: customer-service
               uri: lb://customer-service
@@ -64,19 +92,20 @@ spring:
               filters:
                 - AddResponseHeader=X-Served-By, api-gateway
                 - DedupeResponseHeader=Access-Control-Allow-Origin, RETAIN_FIRST
-            
+
             - id: payment-service
               uri: lb://payment-service
               predicates:
                 - Path=/api/v1/payments/**
               filters:
                 - AddResponseHeader=X-Served-By, api-gateway
-                - DedupeResponseHeader=Access-Control-Allow-Origin, RETAIN_FIRST 
+                - DedupeResponseHeader=Access-Control-Allow-Origin, RETAIN_FIRST
 
 management:
   endpoint:
     gateway:
       access: read-only
+
   endpoints:
     web:
       exposure:
