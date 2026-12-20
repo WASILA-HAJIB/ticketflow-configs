@@ -28,6 +28,7 @@ spring:
       value-deserializer: org.springframework.kafka.support.serializer.JsonDeserializer
       properties:
         spring.json.trusted.packages: "com.ticketflow.*"
+        spring.json.use.type.headers: "false"
         spring.json.value.default.type: "com.ticketflow.notificationservice.dto.DomainEventPayload"
     producer:
       key-serializer: org.apache.kafka.common.serialization.StringSerializer
@@ -86,6 +87,8 @@ notification:
   kafka:
     topics:
       booking: ticketflow.booking.events
+      booking-confirmed: ${NOTIFICATION_KAFKA_TOPIC_BOOKING_CONFIRMED:booking.confirmed}
       payment: ticketflow.payment.events
       ticket: ticketflow.ticket.events
+      reminder: ticketflow.event.reminders
       notification: ticketflow.notification.requested
