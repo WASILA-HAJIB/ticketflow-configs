@@ -1,4 +1,3 @@
-
 server:
   port: 8089
   max-http-header-size: 64KB
@@ -80,7 +79,7 @@ spring:
             - id: booking-service
               uri: lb://booking-service
               predicates:
-                - Path=/api/bookings/**
+                - Path=/api/bookings/**,/api/v1/bookings/**
               filters:
                 - AddResponseHeader=X-Served-By, api-gateway
                 - DedupeResponseHeader=Access-Control-Allow-Origin, RETAIN_FIRST
@@ -97,6 +96,14 @@ spring:
               uri: lb://payment-service
               predicates:
                 - Path=/api/v1/payments/**
+              filters:
+                - AddResponseHeader=X-Served-By, api-gateway
+                - DedupeResponseHeader=Access-Control-Allow-Origin, RETAIN_FIRST
+
+            - id: notification-service
+              uri: lb://notification-service
+              predicates:
+                - Path=/api/v1/me/notifications/**,/api/v1/notifications/**
               filters:
                 - AddResponseHeader=X-Served-By, api-gateway
                 - DedupeResponseHeader=Access-Control-Allow-Origin, RETAIN_FIRST
