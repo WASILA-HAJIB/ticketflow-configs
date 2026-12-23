@@ -79,6 +79,10 @@ management:
     health:
       show-details: never
 
+logging:
+  level:
+    com.ticketflow.notificationservice.client.CustomerClient: ERROR
+
 notification:
   retry:
     max-attempts: 3
