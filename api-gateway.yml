@@ -60,6 +60,14 @@ spring:
                 allowCredentials: true
 
           routes:
+            - id: admin-customer-service
+              uri: lb://customer-service
+              predicates:
+                - Path=/api/v1/admin/**
+              filters:
+                - AddResponseHeader=X-Served-By, api-gateway
+                - DedupeResponseHeader=Access-Control-Allow-Origin, RETAIN_FIRST
+
             - id: customer-service
               uri: lb://customer-service
               predicates:
