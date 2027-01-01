@@ -116,6 +116,14 @@ spring:
                 - AddResponseHeader=X-Served-By, api-gateway
                 - DedupeResponseHeader=Access-Control-Allow-Origin, RETAIN_FIRST
 
+            - id: ai-assistant-service
+              uri: lb://ai-assistant-service
+              predicates:
+                - Path=/api/v1/ai/**
+              filters:
+                - AddResponseHeader=X-Served-By, api-gateway
+                - DedupeResponseHeader=Access-Control-Allow-Origin, RETAIN_FIRST
+
 management:
   endpoint:
     gateway:
