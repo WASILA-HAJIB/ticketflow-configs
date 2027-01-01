@@ -1,14 +1,20 @@
 server:
   port: 8092
 
+spring:
+  application:
+    name: ai-assistant-service
+
 eureka:
   client:
     service-url:
-      defaultZone: http://localhost:8761/eureka/
+      defaultZone: ${EUREKA_URI:http://127.0.0.1:8761/eureka/}
+  instance:
+    prefer-ip-address: true
 
 ticketflow:
   event-service:
-    base-url: http://localhost:8082
+    base-url: ${EVENT_SERVICE_BASE_URL:http://127.0.0.1:8082}
   groq:
     api-key: ${GROQ_API_KEY}
     base-url: https://api.groq.com/openai/v1
